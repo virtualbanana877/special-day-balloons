@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>特別な日バルーン</title>
+<style>
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    width: 320px;
+    margin: 0;
+    padding: 16px;
+    color: #0f1419;
+    background: #fff;
+  }
+  h1 { font-size: 16px; margin: 0 0 6px; }
+  p { font-size: 12.5px; line-height: 1.6; color: #536471; margin: 0 0 14px; }
+  label.row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; font-weight: 700; margin-bottom: 10px; cursor: pointer;
+  }
+  label.row.small { font-size: 12.5px; font-weight: 400; color: #536471; }
+  h2 { font-size: 13px; margin: 16px 0 8px; }
+  .anniv {
+    border: 1px solid #eff3f4; border-radius: 12px;
+    padding: 10px; margin-bottom: 8px;
+  }
+  .anniv .line { display: flex; align-items: center; gap: 6px; }
+  .anniv .line + .line { margin-top: 8px; }
+  input[type="text"] {
+    flex: 1; min-width: 0; padding: 7px 8px; font-size: 14px;
+    border: 1px solid #cfd9de; border-radius: 8px;
+  }
+  input[type="number"] {
+    width: 52px; padding: 7px 6px; font-size: 14px;
+    border: 1px solid #cfd9de; border-radius: 8px;
+  }
+  input[type="color"] {
+    width: 44px; height: 34px; padding: 2px;
+    border: 1px solid #cfd9de; border-radius: 8px; background: #fff; cursor: pointer;
+  }
+  .color-label { font-size: 12px; color: #536471; }
+  label.rainbow { font-size: 12px; color: #536471; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  button.remove {
+    width: auto; padding: 6px 10px; font-size: 12px; font-weight: 400;
+    background: #fff; color: #f4212e; border: 1px solid #ffd7d7; margin-left: auto;
+  }
+  button {
+    width: 100%; padding: 10px; font-size: 14px; font-weight: 700;
+    border: none; border-radius: 999px; cursor: pointer;
+  }
+  #add { background: #eff3f4; color: #0f1419; margin-bottom: 4px; }
+  #save { background: #1d9bf0; color: #fff; margin: 12px 0 8px; }
+  #fly { background: #eff3f4; color: #0f1419; }
+  .note { font-size: 11.5px; color: #536471; line-height: 1.5; }
+  #status { font-size: 12px; text-align: center; min-height: 16px; margin-top: 10px; color: #00ba7c; }
+</style>
+</head>
+<body>
+  <h1>🎈 特別な日バルーン</h1>
+  <p>誕生日以外も、風船で祝おう。登録した記念日に自分のXプロフィールを開くと、その色の風船が飛びます。</p>
+
+  <label class="row">
+    <span>風船を飛ばす</span>
+    <input type="checkbox" id="enabled">
+  </label>
+  <label class="row small">
+    <span>なんでもない日も毎日祝う（誕生日以外）</span>
+    <input type="checkbox" id="unbirthday">
+  </label>
+  <label class="row small">
+    <span>風船が弾ける音</span>
+    <input type="checkbox" id="pop-sound">
+  </label>
+
+  <h2>特別な日</h2>
+  <div id="list"></div>
+  <button id="add">＋ 特別な日を追加</button>
+  <div class="note">推しの誕生日、デビュー日、結婚記念日など。色は推し色にできます。「カラフル」にすると色とりどりになります。</div>
+
+  <h2>あなたの誕生日</h2>
+  <div class="anniv">
+    <div class="line">
+      <input type="number" id="month" min="1" max="12" placeholder="月">
+      <span>月</span>
+      <input type="number" id="day" min="1" max="31" placeholder="日">
+      <span>日</span>
+    </div>
+  </div>
+  <div class="note">「なんでもない日も毎日祝う」を使う場合だけ必要です。プロフィールに誕生日が表示されていれば自動で拾います。</div>
+
+  <button id="save">保存する</button>
+  <button id="fly">今すぐ飛ばしてみる</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

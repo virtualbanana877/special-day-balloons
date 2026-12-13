@@ -1,0 +1,39 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "特別な日バルーン"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "balloons.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "誕生日以外も、風船で祝おう。登録した記念日に自分のXプロフィールで、その色の風船が飛びます。",
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "特別な日バルーン",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "version": "1.2.0"
+}
